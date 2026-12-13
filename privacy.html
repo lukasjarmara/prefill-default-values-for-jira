@@ -111,8 +111,13 @@
               </tr>
               <tr>
                 <td>Health Log (<code>health</code>)</td>
-                <td>Up to <strong>100</strong> most recent fallback error entries containing timestamp, issue key, field ID, and Jira error reason.</td>
+                <td>Up to <strong>100</strong> most recent fallback diagnostics containing timestamp, issue key, field ID, and Jira error reason. Jira error reasons can echo fragments of a rejected value, such as an account ID. Notes about closed accounts removed from rules are also recorded here.</td>
                 <td>Rolling cap of 100 entries; clearable at any time by a Jira administrator.</td>
+              </tr>
+              <tr>
+                <td>Jira UI modification data</td>
+                <td>For each enabled rule, a copy of the project ID, issue type ID and defaults (including any assignee account ID and default text) that Jira serves to matching create forms.</td>
+                <td>Removed when the rule is disabled or deleted.</td>
               </tr>
               <tr>
                 <td>Fallback deduplication (<code>dedup-issue:&lt;key&gt;</code>) &amp; short locks (<code>lock-*</code>)</td>
@@ -165,7 +170,7 @@
         <p>Under the GDPR and similar laws you may request access, rectification, erasure, restriction, or portability of your personal data, or object to processing. Because your organisation controls the Jira site and we have no access to stored KVS records:</p>
         <ul>
           <li><strong>Access &amp; rectification:</strong> Jira administrators can view, edit, or delete any rule (including any configured assignee account ID) directly in <em>Jira Settings &rarr; Apps &rarr; Prefill &ndash; Default Field Values</em>.</li>
-          <li><strong>Deletion:</strong> Jira administrators can delete individual rules, clear the Health Log, or uninstall the app to trigger removal of its Forge KVS partition.</li>
+          <li><strong>Deletion:</strong> Jira administrators can delete individual rules, clear the Health Log, or uninstall the app to trigger removal of its Forge KVS partition. Once a week the app reports stored account IDs to Atlassian's personal data reporting API and removes closed accounts from rules and their Jira UI modification data.</li>
           <li>Contact your organisation's Jira administrator first. For assistance, write to <a href="mailto:lukas.jarmara@gmail.com">lukas.jarmara@gmail.com</a>.</li>
         </ul>
         <p>You also have the right to lodge a complaint with a supervisory authority. In the Czech Republic, that is the Office for Personal Data Protection (<em>&Uacute;řad pro ochranu osobn&iacute;ch &uacute;dajů</em>, <a href="https://uoou.gov.cz">uoou.gov.cz</a>).</p>

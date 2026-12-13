@@ -148,6 +148,7 @@
               <tr><td><code>read:jira-user</code></td><td>Verifies that a configured default assignee account exists and is active when saving an enabled rule.</td></tr>
               <tr><td><code>manage:jira-configuration</code></td><td>Reads custom field contexts before registering active rules. Prefill makes no changes to Jira field configurations.</td></tr>
               <tr><td><code>manage:jira-project</code></td><td>Required by Jira UI Modifications to register and apply defaults on project-specific create forms. Prefill makes no changes to project settings.</td></tr>
+              <tr><td><code>report:personal-data</code></td><td>Reports stored assignee account IDs to Atlassian once a week so closed accounts can be removed from rules.</td></tr>
               <tr><td><code>storage:app</code></td><td>Stores rule definitions, UI modification registration IDs, 24-hour fallback deduplication keys, and the rolling 100-entry Health Log in Forge KVS.</td></tr>
             </tbody>
           </table>
